@@ -1,7 +1,5 @@
-# Dependencies & PnP cache
-.yarn/
-.pnp.*
-yarn.lock
+# Dependencies
+bun.lock
 
 # Build output
 build/

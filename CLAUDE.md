@@ -4,21 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Korean-language personal blog and wiki site ("Let's Duduling") built with **Docusaurus 3.9** (React 19, TypeScript). Uses Yarn 4 (Berry) with PnP as the package manager.
+Korean-language personal blog and wiki site ("Let's Duduling") built with **Docusaurus 3.9** (React 19, TypeScript). Uses Bun as the package manager.
 
 Production URL: https://blog.duduling.dev
 
 ## Commands
 
-- `yarn dev` — local dev server with hot reload (ko locale, port 3030)
-- `yarn dev:en` — local dev server for the en locale only (port 3031). **Content preview only** — `docusaurus start --locale en` serves the en site at `/`, not `/en/`, so it cannot verify the locale dropdown or cross-locale links.
-- `yarn preview` — production build + `docusaurus serve` (port 3040), serving **all locales at their real paths** (`/`, `/en/`). This is the only local environment that matches production's routing — use it to verify the locale dropdown actually switches languages.
-- `yarn build` — production build to `build/` directory
-- `yarn serve` — serve production build locally
-- `yarn typecheck` — run TypeScript type checking (`tsc`)
-- `yarn clear` — clear Docusaurus cache (useful when builds behave unexpectedly)
+- `bun run dev` — local dev server with hot reload (ko locale, port 3030)
+- `bun run dev:en` — local dev server for the en locale only (port 3031). **Content preview only** — `docusaurus start --locale en` serves the en site at `/`, not `/en/`, so it cannot verify the locale dropdown or cross-locale links.
+- `bun run preview` — production build + `docusaurus serve` (port 3040), serving **all locales at their real paths** (`/`, `/en/`). This is the only local environment that matches production's routing — use it to verify the locale dropdown actually switches languages.
+- `bun run build` — production build to `build/` directory
+- `bun run serve` — serve production build locally
+- `bun run typecheck` — run TypeScript type checking (`tsc`)
+- `bun run clear` — clear Docusaurus cache (useful when builds behave unexpectedly)
 
-**Trap:** `docusaurus start` serves only one locale at a time, and falls back to that locale's `index.html` with **HTTP 200** for any nonexistent path (e.g. `/en/` while running the ko dev server). This looks like a working page but isn't — always verify with `curl -o /dev/null -w '%{http_code}' <url>/some-nonexistent-path` (expect `404`) before trusting a route works, or use `yarn preview` instead.
+**Trap:** `docusaurus start` serves only one locale at a time, and falls back to that locale's `index.html` with **HTTP 200** for any nonexistent path (e.g. `/en/` while running the ko dev server). This looks like a working page but isn't — always verify with `curl -o /dev/null -w '%{http_code}' <url>/some-nonexistent-path` (expect `404`) before trusting a route works, or use `bun run preview` instead.
 
 ## Architecture
 
@@ -55,5 +55,5 @@ Production URL: https://blog.duduling.dev
 - 태스크 진행 시 커밋을 단계별로 쪼개서 진행할 것 (변경 빠짐없이 커밋)
 - 커밋 메시지 타입은 소문자로 작성할 것 (예: `fix:`, `chore:`, `docs:`)
 - 작업이 길어지면 중간에 `/compact` 또는 `/clear`를 적극 활용하여 컨텍스트 정리할 것
-- 코드 탐색 시 `.yarn/`, `yarn.lock`, `build/`, `static/img/` 등 대용량 파일은 읽지 말 것
+- 코드 탐색 시 `node_modules/`, `bun.lock`, `build/`, `static/img/` 등 대용량 파일은 읽지 말 것
 - 블로그 글 관련 작업 시 전체 목록을 읽지 말고 필요한 파일만 타겟팅할 것

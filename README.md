@@ -1,25 +1,25 @@
 # 나 듀듀링 해보고 있어 (blog.duduling.dev)
 
-[Docusaurus 3](https://docusaurus.io/) (React 19, TypeScript) 기반으로 만든 개인 블로그 & 위키 사이트입니다. 패키지 매니저는 Yarn 4(Berry) + PnP를 사용합니다.
+[Docusaurus 3](https://docusaurus.io/) (React 19, TypeScript) 기반으로 만든 개인 블로그 & 위키 사이트입니다. 패키지 매니저는 Bun을 사용합니다.
 
 Production: https://blog.duduling.dev
 
 ## Requirements
 
 - Node.js >= 18
-- Yarn 4 (Berry, PnP) — Corepack으로 자동 관리됨
+- Bun
 
 ## Installation
 
 ```bash
-$ yarn
+$ bun install
 ```
 
 ## Local Development
 
 ```bash
-$ yarn start       # 개발 서버 (hot reload)
-$ yarn dev         # PORT=3030 으로 개발 서버 실행
+$ bun run start       # 개발 서버 (hot reload)
+$ bun run dev         # PORT=3030 으로 개발 서버 실행
 ```
 
 대부분의 변경사항은 서버 재시작 없이 브라우저에 바로 반영됩니다.
@@ -27,16 +27,16 @@ $ yarn dev         # PORT=3030 으로 개발 서버 실행
 ## Build
 
 ```bash
-$ yarn build       # build/ 디렉터리로 정적 사이트 빌드
-$ yarn serve       # 빌드 결과물 로컬에서 서빙
+$ bun run build       # build/ 디렉터리로 정적 사이트 빌드
+$ bun run serve       # 빌드 결과물 로컬에서 서빙
 ```
 
 ## 기타 스크립트
 
 ```bash
-$ yarn typecheck   # TypeScript 타입 체크 (tsc)
-$ yarn clear       # Docusaurus 캐시 초기화 (빌드가 이상하게 동작할 때)
-$ yarn to-webp     # static 이미지들을 webp로 변환 (png2webp.sh)
+$ bun run typecheck   # TypeScript 타입 체크 (tsc)
+$ bun run clear       # Docusaurus 캐시 초기화 (빌드가 이상하게 동작할 때)
+$ bun run to-webp     # static 이미지들을 webp로 변환 (png2webp.sh)
 ```
 
 ## Deployment
@@ -44,13 +44,13 @@ $ yarn to-webp     # static 이미지들을 webp로 변환 (png2webp.sh)
 Using SSH:
 
 ```bash
-$ USE_SSH=true yarn deploy
+$ USE_SSH=true bun run deploy
 ```
 
 Not using SSH:
 
 ```bash
-$ GIT_USER=<Your GitHub username> yarn deploy
+$ GIT_USER=<Your GitHub username> bun run deploy
 ```
 
 GitHub Pages를 호스팅으로 사용하는 경우, 위 명령으로 사이트를 빌드하고 `gh-pages` 브랜치에 푸시할 수 있습니다.
